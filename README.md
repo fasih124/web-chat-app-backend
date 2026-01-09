@@ -1,17 +1,34 @@
-# Project Name: Chat Application Api
+# Chat App Backend (Node.js + Express + Socket.io)
 
-## 1. Description:
+This repository contains the backend API for a real-time 1-to-1 chat application built using Node.js, Express, MongoDB, and Socket.io.
+It handles authentication, user management, messaging, and real-time communication.
 
-Node.js backend API for managing tasks with JWT authentication.
+## 1. Features:
 
-## 2. Features:
+### User Authentication
 
-- User registration & login
-- JWT-protected routes
-- Task CRUD operations
-- MongoDB database
+- Register & Login
+- JWT-based authentication
+- Password hashing using bcrypt
 
-## 3. Endpoints: (list routes)
+### Real-Time Messaging
+
+- 1-to-1 private chats
+- Real-time message delivery using Socket.io
+- Online / offline user tracking
+
+### Message Management
+
+- Store messages in MongoDB
+- Message status (sent / delivered / seen)
+- Fetch chat history
+
+### Secure API
+
+- Protected routes using middleware
+- Token-based authorization
+
+## 2. Endpoints: (list routes)
 
 ```
 
@@ -29,7 +46,24 @@ DELETE /tasks/:id - Delete task
 
 ```
 
-## 5. Installation
+## 3. Folder Structure
+
+```
+server/
+├── controllers/        # Request handling logic
+├── models/             # Mongoose schemas
+├── routes/             # API routes
+├── middleware/         # Auth & error middleware
+├── socket/             # Socket.io logic
+├── uploads/            # Uploaded files (local)
+├── config/             # DB & environment config
+├── app.js              # Express app setup
+├── server.js           # Server entry point
+├── .env                # Environment variables
+└── package.json
+```
+
+## 4. Installation
 
 ```
 
@@ -37,6 +71,18 @@ git clone <repo>
 cd backend
 npm install
 npm start
+
+```
+
+## 5. Environment Variables
+
+Create a .env file in the root of the backend folder:
+
+```
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+
 
 ```
 
