@@ -31,18 +31,16 @@ It handles authentication, user management, messaging, and real-time communicati
 ## 2. Endpoints: (list routes)
 
 ```
+Auth Routes
+POST   /api/auth/register
+POST   /api/auth/login
 
-POST /register - Create user
+User Route
+GET    /api/users        (protected)
 
-POST /login - Login user
-
-GET /tasks - List tasks (auth required)
-
-POST /tasks - Create task (auth required)
-
-PUT /tasks/:id - Update task
-
-DELETE /tasks/:id - Delete task
+Message Routes
+GET    /api/messages/:userId
+POST   /api/messages
 
 ```
 
@@ -58,7 +56,6 @@ server/
 ├── uploads/            # Uploaded files (local)
 ├── config/             # DB & environment config
 ├── app.js              # Express app setup
-├── server.js           # Server entry point
 ├── .env                # Environment variables
 └── package.json
 ```
